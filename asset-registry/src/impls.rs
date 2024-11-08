@@ -14,8 +14,7 @@ use sp_runtime::{
 use sp_std::prelude::*;
 use xcm::VersionedLocation;
 use xcm::{
-	v3,
-	v5::{prelude::*, Weight as XcmWeight},
+	v4::{prelude::*, Weight as XcmWeight},
 };
 use xcm_builder::TakeRevenue;
 use xcm_executor::{traits::WeightTrader, AssetsInHolding};
@@ -188,7 +187,7 @@ impl<T: Config> Inspect for Pallet<T> {
 	type StringLimit = T::StringLimit;
 
 	fn asset_id(location: &Location) -> Option<Self::AssetId> {
-		Pallet::<T>::location_to_asset_id(v3::Location::try_from(location.clone().into_versioned()).ok()?)
+		Pallet::<T>::location_to_asset_id(Location::try_from(location.clone()).ok()?)
 	}
 
 	fn metadata(id: &Self::AssetId) -> Option<AssetMetadata<Self::Balance, Self::CustomMetadata, Self::StringLimit>> {
@@ -198,7 +197,7 @@ impl<T: Config> Inspect for Pallet<T> {
 	fn metadata_by_location(
 		location: &Location,
 	) -> Option<AssetMetadata<Self::Balance, Self::CustomMetadata, Self::StringLimit>> {
-		Pallet::<T>::fetch_metadata_by_location(&v3::Location::try_from(location.clone().into_versioned()).ok()?)
+		Pallet::<T>::fetch_metadata_by_location(&Location::try_from(location.clone()).ok()?)
 	}
 
 	fn location(asset_id: &Self::AssetId) -> Result<Option<Location>, DispatchError> {
