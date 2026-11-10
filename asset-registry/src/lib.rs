@@ -14,7 +14,7 @@ use sp_runtime::{
 	DispatchResult,
 };
 use sp_std::prelude::*;
-use xcm::{v4::prelude::*, VersionedLocation};
+use xcm::{v5::prelude::*, VersionedLocation};
 
 pub use impls::*;
 pub use module::*;
@@ -22,6 +22,8 @@ pub use weights::WeightInfo;
 
 mod impls;
 mod weights;
+
+pub mod migrations;
 
 #[cfg(test)]
 mod mock;
@@ -143,7 +145,7 @@ pub mod module {
 		}
 	}
 
-	const STORAGE_VERSION: StorageVersion = StorageVersion::new(2);
+	const STORAGE_VERSION: StorageVersion = StorageVersion::new(3);
 
 	#[pallet::pallet]
 	#[pallet::storage_version(STORAGE_VERSION)]
