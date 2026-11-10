@@ -14,7 +14,7 @@ use sp_runtime::{
 use sp_std::prelude::*;
 use xcm::VersionedLocation;
 use xcm::{
-	v4::{prelude::*, Weight as XcmWeight},
+	v5::{prelude::*, Weight as XcmWeight},
 };
 use xcm_builder::TakeRevenue;
 use xcm_executor::{traits::WeightTrader, AssetsInHolding};
